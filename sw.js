@@ -1,4 +1,4 @@
-const CACHE_NAME = 'lap-counter-v1';
+const CACHE_NAME = 'lap-counter-v2';
 // 要快取的檔案清單（./ 代表首頁 index.html）
 const ASSETS_TO_CACHE = [
   './',

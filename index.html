@@ -17,8 +17,6 @@
       --btn-bg: #1f2937;
       --btn-text: #ffffff;
       --danger: #dc2626;
-      --ring-a: #f59e0b;
-      --ring-b: #ef4444;
     }
 
     * {
@@ -48,13 +46,13 @@
       gap: 10px;
     }
 
-    /* 頂部列 */
+    /* 頂部列（優化間距防止右側裁切） */
     .topbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      padding: 8px 12px;
+      gap: 8px;
+      padding: 8px 10px;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 14px;
@@ -63,20 +61,19 @@
 
     .title-wrap {
       flex: 1;
-      min-width: 140px;
+      min-width: 100px;
       display: flex;
       align-items: center;
-      gap: 8px;
     }
 
     .race-title-input {
       width: 100%;
-      font-size: 1.25rem;
+      font-size: 1.15rem;
       font-weight: 800;
       border: 1px dashed var(--border);
       background: transparent;
       color: var(--text);
-      padding: 6px 10px;
+      padding: 6px 8px;
       border-radius: 10px;
       outline: none;
       user-select: text;
@@ -90,28 +87,30 @@
 
     .timer-display {
       font-variant-numeric: tabular-nums;
-      font-size: 2rem;
+      font-size: 1.85rem;
       font-weight: 900;
       letter-spacing: 0.5px;
-      padding: 4px 14px;
+      padding: 4px 12px;
       border-radius: 12px;
       background: var(--surface-2);
       color: var(--text);
-      min-width: 180px;
+      min-width: 155px;
       text-align: center;
+      flex-shrink: 0;
     }
 
     .controls {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       flex-wrap: nowrap;
+      flex-shrink: 0;
     }
 
     .ctrl-btn {
-      font-size: 1rem;
+      font-size: 0.95rem;
       font-weight: 700;
-      padding: 10px 14px;
+      padding: 10px 12px;
       border-radius: 10px;
       border: 1px solid var(--border);
       background: var(--surface-2);
@@ -341,8 +340,8 @@
     }
 
     .runner-status {
-      font-size: 0.95rem;
-      font-weight: 700;
+      font-size: 1.05rem;
+      font-weight: 800;
       text-align: center;
     }
 
@@ -570,9 +569,9 @@
       elapsedMs: 0,
       running: false,
       startedOnce: false,
-      runners: [],        // { id, completedLaps, finishTimeMs }
-      rankLists: {},      // key: remainingLaps (totalLaps-1 down to 0) -> array of runner ids
-      logs: []            // { text, isUndo }
+      runners: [],
+      rankLists: {},
+      logs: []
     };
 
     let timerInterval = null;
@@ -580,7 +579,6 @@
     let wakeLock = null;
     let selectedThemeInModal = 'white';
 
-    // DOM
     const raceTitleInput = document.getElementById('raceTitle');
     const timerDisplay = document.getElementById('timerDisplay');
     const startPauseBtn = document.getElementById('startPauseBtn');
@@ -642,7 +640,7 @@
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify({
           ...state,
-          running: false // 重新整理後先維持暫停避免亂跑
+          running: false
         }));
       } catch (e) {}
     }
@@ -657,7 +655,6 @@
         const parsed = JSON.parse(raw);
         if (parsed && Array.isArray(parsed.runners)) {
           state = { ...state, ...parsed, running: false };
-          // 補齊缺失的 rankLists key
           for (let rem = state.totalLaps - 1; rem >= 0; rem--) {
             if (!Array.isArray(state.rankLists[rem])) state.rankLists[rem] = [];
           }
@@ -678,7 +675,7 @@
             wakeHint.textContent = '螢幕恆亮：已釋放';
           });
         } else {
-          wakeHint.textContent = '螢幕恆亮：裝置不支援';
+          wakeHint.textContent = '螢幕恆亮：不支援';
         }
       } catch (err) {
         wakeHint.textContent = '螢幕恆亮：未啟用';
@@ -719,7 +716,8 @@
     }
 
     function handleLap(runnerId) {
-      if (!state.startedOnce || state.elapsedMs <= 0) return;
+      // 修正：只要已經按過開始，即使剛按下瞬間 elapsedMs 剛要起跳也能計圈
+      if (!state.startedOnce) return;
       const runner = state.runners.find(r => r.id === runnerId);
       if (!runner || runner.completedLaps >= state.totalLaps) return;
 
@@ -752,7 +750,6 @@
       const prevRem = state.totalLaps - runner.completedLaps;
       const timeStr = formatTime(state.elapsedMs);
 
-      // 從該圈排名清單移除
       if (Array.isArray(state.rankLists[prevRem])) {
         const idx = state.rankLists[prevRem].lastIndexOf(runnerId);
         if (idx !== -1) state.rankLists[prevRem].splice(idx, 1);
@@ -821,13 +818,13 @@
         div.textContent = item.text;
         logsArea.appendChild(div);
       });
-      // 自動捲動到最底部
       logsArea.scrollTop = logsArea.scrollHeight;
     }
 
     function renderRunners() {
       runnersGrid.innerHTML = '';
-      const lockedByStart = !state.startedOnce || state.elapsedMs <= 0;
+      // 修正：只依據 startedOnce 判斷是否鎖定，按下開始立即解鎖
+      const lockedByStart = !state.startedOnce;
 
       state.runners.forEach(runner => {
         const rem = state.totalLaps - runner.completedLaps;
@@ -856,7 +853,8 @@
         } else if (rem === 1) {
           statusEl.textContent = '最後一圈！';
         } else {
-          statusEl.textContent = `剩 ${rem} 圈`;
+          // 明確顯示「剩下 X 圈」
+          statusEl.textContent = `剩下 ${rem} 圈`;
         }
         btn.appendChild(statusEl);
 
@@ -904,7 +902,6 @@
       renderRunners();
     }
 
-    // 設定視窗
     function openSettings() {
       inputRunners.value = state.runnerCount;
       inputLaps.value = state.totalLaps;
@@ -933,7 +930,6 @@
       settingsModal.classList.add('open');
     }
 
-    // 事件綁定
     raceTitleInput.addEventListener('input', (e) => {
       state.title = e.target.value;
       saveState();
@@ -979,14 +975,12 @@
       updateUI();
     });
 
-    // 視窗重新回到前景時補回 Wake Lock
     document.addEventListener('visibilitychange', () => {
       if (document.visibilityState === 'visible' && state.running) {
         requestWakeLock();
       }
     });
 
-    // 初始化
     loadState();
     updateUI();
   </script>
