@@ -6,21 +6,23 @@
   <title>iPad 多人計圈程式</title>
   <style>
     :root {
-      --bg-grad: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
-      --surface: rgba(255, 255, 255, 0.72);
-      --surface-2: rgba(241, 245, 249, 0.85);
-      --text: #0f172a;
-      --muted: #64748b;
-      --border: rgba(15, 23, 42, 0.10);
-      --accent: #2563eb;
-      --btn-bg: rgba(15, 23, 42, 0.92);
-      --btn-text: #f8fafc;
-      --btn-sub: rgba(248, 250, 252, 0.76);
-      --bar-track: rgba(255, 255, 255, 0.18);
+      --bg-grad: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+      --surface: rgba(255, 255, 255, 0.08);
+      --surface-2: rgba(255, 255, 255, 0.13);
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --border: rgba(255, 255, 255, 0.14);
+      --inner-highlight: rgba(255, 255, 255, 0.14);
+      --accent: #38bdf8;
+      --btn-bg: rgba(226, 232, 240, 0.90);
+      --btn-text: #0f172a;
+      --btn-sub: rgba(15, 23, 42, 0.64);
+      --bar-track: rgba(15, 23, 42, 0.14);
       --bar-fill: #38bdf8;
-      --danger: #dc2626;
-      --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
-      --btn-shadow: 0 4px 12px rgba(15, 23, 42, 0.14);
+      --danger: #f87171;
+      --shadow: 0 12px 32px rgba(15, 23, 42, 0.22), 0 2px 6px rgba(15, 23, 42, 0.14);
+      --btn-shadow: 0 4px 10px rgba(15, 23, 42, 0.18), 0 1px 2px rgba(15, 23, 42, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      --btn-shadow-active: 0 1px 3px rgba(15, 23, 42, 0.18), inset 0 1px 2px rgba(15, 23, 42, 0.12);
     }
 
     * {
@@ -50,14 +52,14 @@
       gap: 12px;
     }
 
-    /* 玻璃擬態卡片共用 */
+    /* 玻璃擬態卡片共用：外框圓角 18px + 頂部微光邊線 */
     .glass {
       background: var(--surface);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
       border: 1px solid var(--border);
-      box-shadow: var(--shadow);
-      border-radius: 16px;
+      box-shadow: var(--shadow), inset 0 1px 0 var(--inner-highlight);
+      border-radius: 18px;
     }
 
     /* 頂部列 */
@@ -66,13 +68,13 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 10px 14px;
+      padding: 9px 14px;
       flex-shrink: 0;
     }
 
     .title-wrap {
       flex: 1;
-      min-width: 100px;
+      min-width: 90px;
       display: flex;
       align-items: center;
     }
@@ -80,9 +82,9 @@
     /* 原生無邊框大標題 */
     .race-title-input {
       width: 100%;
-      font-size: 1.25rem;
+      font-size: 1.2rem;
       font-weight: 800;
-      letter-spacing: 0.3px;
+      letter-spacing: 0.2px;
       border: 1px solid transparent;
       background: transparent;
       color: var(--text);
@@ -95,7 +97,7 @@
 
     .race-title-input:hover,
     .race-title-input:focus {
-      background: rgba(128, 128, 128, 0.12);
+      background: rgba(128, 128, 128, 0.14);
       border-color: var(--border);
     }
 
@@ -104,16 +106,17 @@
       display: flex;
       align-items: center;
       gap: 10px;
-      padding: 5px 16px 5px 14px;
+      padding: 5px 14px 5px 12px;
       border-radius: 12px;
       background: var(--surface-2);
       border: 1px solid var(--border);
+      box-shadow: inset 0 1px 0 var(--inner-highlight);
       flex-shrink: 0;
     }
 
     .status-dot {
-      width: 10px;
-      height: 10px;
+      width: 9px;
+      height: 9px;
       border-radius: 50%;
       background: #94a3b8;
       flex-shrink: 0;
@@ -122,13 +125,13 @@
 
     .status-dot.running {
       background: #22c55e;
-      box-shadow: 0 0 8px rgba(34, 197, 94, 0.75);
+      box-shadow: 0 0 8px rgba(34, 197, 94, 0.8);
       animation: breathe 1.4s ease-in-out infinite;
     }
 
     .status-dot.paused {
       background: #f59e0b;
-      box-shadow: 0 0 6px rgba(245, 158, 11, 0.55);
+      box-shadow: 0 0 6px rgba(245, 158, 11, 0.6);
     }
 
     @keyframes breathe {
@@ -138,56 +141,62 @@
 
     .timer-display {
       font-variant-numeric: tabular-nums;
-      font-size: 1.9rem;
+      font-size: 1.85rem;
       font-weight: 900;
-      letter-spacing: 0.5px;
+      letter-spacing: -0.02em;
       color: var(--text);
-      min-width: 142px;
+      min-width: 136px;
       text-align: center;
     }
 
     .controls {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
       flex-wrap: nowrap;
       flex-shrink: 0;
     }
 
     .ctrl-btn {
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       font-weight: 700;
-      padding: 10px 14px;
-      border-radius: 11px;
+      padding: 9px 12px;
+      border-radius: 10px;
       border: 1px solid var(--border);
       background: var(--surface-2);
       color: var(--text);
+      box-shadow: inset 0 1px 0 var(--inner-highlight);
       cursor: pointer;
       white-space: nowrap;
       touch-action: manipulation;
-      transition: transform 0.08s ease, filter 0.15s ease;
+      transition: transform 0.08s ease, opacity 0.15s ease, filter 0.15s ease;
     }
 
-    .ctrl-btn:active {
+    .ctrl-btn:active:not(:disabled) {
       transform: scale(0.95);
+    }
+
+    .ctrl-btn:disabled {
+      opacity: 0.38;
+      cursor: not-allowed;
     }
 
     .ctrl-btn.primary {
       background: linear-gradient(135deg, #22c55e, #16a34a);
       color: #ffffff;
-      border-color: rgba(255, 255, 255, 0.2);
+      border-color: rgba(255, 255, 255, 0.22);
     }
 
     .ctrl-btn.pause {
       background: linear-gradient(135deg, #f59e0b, #d97706);
       color: #ffffff;
-      border-color: rgba(255, 255, 255, 0.2);
+      border-color: rgba(255, 255, 255, 0.22);
     }
 
     .ctrl-btn.danger {
       background: linear-gradient(135deg, #ef4444, #dc2626);
       color: #ffffff;
-      border-color: rgba(255, 255, 255, 0.2);
+      border-color: rgba(255, 255, 255, 0.22);
     }
 
     /* 主內容區：左顯示、右按鈕 */
@@ -223,9 +232,9 @@
     }
 
     .box-title {
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       font-weight: 800;
-      letter-spacing: 0.3px;
+      letter-spacing: 0.04em;
       margin: 0 0 8px 0;
       padding-bottom: 7px;
       border-bottom: 1px solid var(--border);
@@ -237,33 +246,38 @@
 
     .box-badge {
       font-size: 0.8rem;
-      font-weight: 700;
+      font-weight: 600;
+      letter-spacing: 0.04em;
       color: var(--muted);
       font-variant-numeric: tabular-nums;
     }
 
+    /* 捲動區域邊緣柔光淡出遮罩 */
     .scroll-area {
       flex: 1;
       overflow-y: auto;
-      padding-right: 4px;
+      padding: 4px 6px 8px 2px;
       min-height: 0;
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 10px, black calc(100% - 14px), transparent 100%);
+      mask-image: linear-gradient(to bottom, transparent 0%, black 10px, black calc(100% - 14px), transparent 100%);
     }
 
+    /* 同心圓角：外框 18 - padding 10 ≈ 內框 10px */
     .rank-row {
       padding: 7px 10px;
       margin-bottom: 6px;
       border-radius: 10px;
       background: rgba(128, 128, 128, 0.10);
       border: 1px solid var(--border);
-      font-size: 0.93rem;
+      font-size: 0.92rem;
       line-height: 1.45;
       word-break: break-word;
       font-variant-numeric: tabular-nums;
     }
 
     .rank-row.finish-row {
-      border-color: rgba(245, 158, 11, 0.55);
-      background: rgba(245, 158, 11, 0.13);
+      border-color: rgba(245, 158, 11, 0.5);
+      background: rgba(245, 158, 11, 0.12);
       font-weight: 700;
     }
 
@@ -298,8 +312,9 @@
 
     .log-time {
       color: var(--muted);
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       font-weight: 600;
+      letter-spacing: -0.01em;
       white-space: nowrap;
       flex-shrink: 0;
     }
@@ -310,28 +325,31 @@
       font-weight: 700;
     }
 
-    /* 右欄：選手按鈕區 */
+    /* 右欄：選手按鈕區（留足右側安全邊距防裁切） */
     .right-panel {
-      padding: 12px 14px;
+      padding: 12px 18px 12px 14px;
       display: flex;
       flex-direction: column;
       min-height: 0;
     }
 
     .grid-hint {
-      font-size: 0.84rem;
+      font-size: 0.82rem;
+      letter-spacing: 0.02em;
       color: var(--muted);
       margin-bottom: 8px;
+      padding-right: 4px;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 12px;
       flex-shrink: 0;
     }
 
     .runners-grid {
       flex: 1;
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
       gap: 12px;
       overflow-y: auto;
       padding: 4px;
@@ -339,19 +357,19 @@
       min-height: 0;
     }
 
-    /* 選手按鈕外框、最後一圈發光旋轉光圈、剛按下 1.5s 餘韻 */
+    /* 選手按鈕外框：同心圓角 16px，內層按鈕 12px */
     .runner-slot {
       position: relative;
-      border-radius: 18px;
+      border-radius: 16px;
       padding: 4px;
       overflow: hidden;
-      min-height: 132px;
+      min-height: 128px;
       display: flex;
       transition: box-shadow 0.35s ease;
     }
 
     .runner-slot.last-lap {
-      box-shadow: 0 0 18px rgba(245, 158, 11, 0.55);
+      box-shadow: 0 0 18px rgba(245, 158, 11, 0.52);
     }
 
     .runner-slot.last-lap::before {
@@ -376,7 +394,7 @@
     }
 
     .runner-slot.just-tapped {
-      box-shadow: 0 0 0 2.5px #38bdf8, 0 0 16px rgba(56, 189, 248, 0.45);
+      box-shadow: 0 0 0 2px #38bdf8, 0 0 16px rgba(56, 189, 248, 0.42);
     }
 
     .runner-btn {
@@ -385,7 +403,7 @@
       flex: 1;
       width: 100%;
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: 12px;
       background: var(--btn-bg);
       color: var(--btn-text);
       box-shadow: var(--btn-shadow);
@@ -393,24 +411,27 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 5px;
+      gap: 4px;
       padding: 12px 8px 16px 8px;
       cursor: pointer;
       overflow: hidden;
       touch-action: manipulation;
-      transition: transform 0.08s ease, box-shadow 0.18s ease, border-color 0.25s ease;
+      transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.12s ease;
     }
 
     .runner-slot.last-lap .runner-btn {
       border-color: transparent;
     }
 
+    /* 實體按壓手感：陰影收扁＋微縮＋微調亮度 */
     .runner-btn:active:not(:disabled) {
-      transform: scale(0.95);
+      transform: scale(0.96) translateY(1px);
+      box-shadow: var(--btn-shadow-active);
+      filter: brightness(0.94);
     }
 
     .runner-btn:disabled {
-      opacity: 0.58;
+      opacity: 0.56;
       cursor: not-allowed;
       box-shadow: none;
     }
@@ -419,22 +440,22 @@
       opacity: 0.94;
       background: linear-gradient(145deg, #334155, #1e293b);
       color: #fde68a;
-      border-color: rgba(245, 158, 11, 0.55);
+      border-color: rgba(245, 158, 11, 0.5);
     }
 
-    /* 字重與層次對比 */
+    /* 微排版：數字收緊字距，單位拉開字距 */
     .runner-num {
-      font-size: 2.55rem;
+      font-size: 2.6rem;
       font-weight: 900;
       line-height: 1;
       font-variant-numeric: tabular-nums;
-      letter-spacing: -0.5px;
+      letter-spacing: -0.02em;
     }
 
     .runner-status {
-      font-size: 0.96rem;
+      font-size: 0.92rem;
       font-weight: 600;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.05em;
       color: var(--btn-sub);
       text-align: center;
       font-variant-numeric: tabular-nums;
@@ -446,8 +467,9 @@
     }
 
     .runner-time {
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       font-variant-numeric: tabular-nums;
+      letter-spacing: -0.01em;
       color: rgba(254, 240, 138, 0.88);
     }
 
@@ -473,31 +495,6 @@
 
     .runner-btn.finished .progress-fill {
       background: #fbbf24;
-    }
-
-    .undo-btn {
-      position: absolute;
-      top: 10px;
-      right: 10px;
-      z-index: 3;
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      border: 1.5px solid rgba(255, 255, 255, 0.85);
-      background: rgba(220, 38, 38, 0.92);
-      color: #ffffff;
-      font-size: 0.8rem;
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
-      touch-action: manipulation;
-    }
-
-    .undo-btn:active {
-      transform: scale(0.88);
     }
 
     /* 設定彈窗 */
@@ -619,6 +616,7 @@
       </div>
       <div class="controls">
         <button id="startPauseBtn" class="ctrl-btn primary">開始</button>
+        <button id="undoLastBtn" class="ctrl-btn" disabled title="復原上一筆計圈動作">↶ 復原</button>
         <button id="settingsBtn" class="ctrl-btn">⚙️ 設定</button>
         <button id="resetBtn" class="ctrl-btn danger">↺ 重置</button>
       </div>
@@ -680,19 +678,19 @@
   </div>
 
   <script>
-    const STORAGE_KEY = 'ipad_lap_counter_v3';
+    const STORAGE_KEY = 'ipad_lap_counter_v4';
 
-    // 低飽和度漸層 9 色主題
+    // 低飽和度漸層 9 色主題（深色主題按鈕改為霧面柔和淺灰，降低純白刺眼反差）
     const THEMES = [
-      { id: 'white',      name: '白',   swatch: '#f1f5f9', bgGrad: 'linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%)', surface: 'rgba(255,255,255,0.75)', surface2: 'rgba(241,245,249,0.9)', text: '#0f172a', muted: '#64748b', border: 'rgba(15,23,42,0.10)', btnBg: 'rgba(15,23,42,0.92)', btnText: '#f8fafc', btnSub: 'rgba(248,250,252,0.74)', barTrack: 'rgba(255,255,255,0.18)', barFill: '#38bdf8' },
-      { id: 'red',        name: '紅',   swatch: '#991b1b', bgGrad: 'linear-gradient(135deg, #7f1d1d 0%, #450a0a 100%)', surface: 'rgba(255,255,255,0.10)', surface2: 'rgba(255,255,255,0.15)', text: '#fef2f2', muted: '#fecaca', border: 'rgba(255,255,255,0.18)', btnBg: 'rgba(254,242,242,0.94)', btnText: '#7f1d1d', btnSub: 'rgba(127,29,29,0.72)', barTrack: 'rgba(127,29,29,0.16)', barFill: '#ef4444' },
-      { id: 'pink',       name: '粉',   swatch: '#f9a8d4', bgGrad: 'linear-gradient(135deg, #fdf2f8 0%, #fbcfe8 100%)', surface: 'rgba(255,255,255,0.70)', surface2: 'rgba(252,231,243,0.9)', text: '#831843', muted: '#9d174d', border: 'rgba(131,24,67,0.14)', btnBg: 'rgba(131,24,67,0.90)', btnText: '#fdf2f8', btnSub: 'rgba(253,242,248,0.76)', barTrack: 'rgba(255,255,255,0.2)', barFill: '#f472b6' },
-      { id: 'blue',       name: '藍',   swatch: '#1e3a8a', bgGrad: 'linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%)', surface: 'rgba(255,255,255,0.09)', surface2: 'rgba(255,255,255,0.14)', text: '#f1f5f9', muted: '#93c5fd', border: 'rgba(255,255,255,0.16)', btnBg: 'rgba(241,245,249,0.94)', btnText: '#0f172a', btnSub: 'rgba(15,23,42,0.68)', barTrack: 'rgba(15,23,42,0.14)', barFill: '#3b82f6' },
-      { id: 'lightgreen', name: '淺綠', swatch: '#86efac', bgGrad: 'linear-gradient(135deg, #f0fdf4 0%, #bbf7d0 100%)', surface: 'rgba(255,255,255,0.72)', surface2: 'rgba(220,252,231,0.9)', text: '#14532d', muted: '#166534', border: 'rgba(20,83,45,0.14)', btnBg: 'rgba(20,83,45,0.90)', btnText: '#f0fdf4', btnSub: 'rgba(240,253,244,0.75)', barTrack: 'rgba(255,255,255,0.2)', barFill: '#4ade80' },
-      { id: 'purple',     name: '紫',   swatch: '#581c87', bgGrad: 'linear-gradient(135deg, #2e1065 0%, #4c1d95 100%)', surface: 'rgba(255,255,255,0.10)', surface2: 'rgba(255,255,255,0.15)', text: '#f5f3ff', muted: '#ddd6fe', border: 'rgba(255,255,255,0.17)', btnBg: 'rgba(245,243,255,0.94)', btnText: '#3b0764', btnSub: 'rgba(59,7,100,0.70)', barTrack: 'rgba(59,7,100,0.15)', barFill: '#a855f7' },
-      { id: 'yellow',     name: '黃',   swatch: '#fde047', bgGrad: 'linear-gradient(135deg, #fefce8 0%, #fef08a 100%)', surface: 'rgba(255,255,255,0.72)', surface2: 'rgba(254,249,195,0.9)', text: '#713f12', muted: '#854d0e', border: 'rgba(113,63,18,0.15)', btnBg: 'rgba(113,63,18,0.90)', btnText: '#fefce8', btnSub: 'rgba(254,252,232,0.78)', barTrack: 'rgba(255,255,255,0.22)', barFill: '#facc15' },
-      { id: 'gray',       name: '灰',   swatch: '#334155', bgGrad: 'linear-gradient(135deg, #1e293b 0%, #334155 100%)', surface: 'rgba(255,255,255,0.08)', surface2: 'rgba(255,255,255,0.13)', text: '#f8fafc', muted: '#cbd5e1', border: 'rgba(255,255,255,0.15)', btnBg: 'rgba(248,250,252,0.93)', btnText: '#0f172a', btnSub: 'rgba(15,23,42,0.66)', barTrack: 'rgba(15,23,42,0.14)', barFill: '#38bdf8' },
-      { id: 'darkgreen',  name: '深綠', swatch: '#14532d', bgGrad: 'linear-gradient(135deg, #052e16 0%, #14532d 100%)', surface: 'rgba(255,255,255,0.09)', surface2: 'rgba(255,255,255,0.14)', text: '#f0fdf4', muted: '#bbf7d0', border: 'rgba(255,255,255,0.16)', btnBg: 'rgba(240,253,244,0.94)', btnText: '#052e16', btnSub: 'rgba(5,46,22,0.68)', barTrack: 'rgba(5,46,22,0.15)', barFill: '#22c55e' }
+      { id: 'white',      name: '白',   bgGrad: 'linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%)', surface: 'rgba(255,255,255,0.74)', surface2: 'rgba(241,245,249,0.90)', text: '#0f172a', muted: '#64748b', border: 'rgba(15,23,42,0.10)', highlight: 'rgba(255,255,255,0.90)', btnBg: 'rgba(30,41,59,0.92)', btnText: '#f8fafc', btnSub: 'rgba(248,250,252,0.70)', barTrack: 'rgba(255,255,255,0.18)', barFill: '#38bdf8' },
+      { id: 'red',        name: '紅',   bgGrad: 'linear-gradient(135deg, #7f1d1d 0%, #450a0a 100%)', surface: 'rgba(255,255,255,0.09)', surface2: 'rgba(255,255,255,0.14)', text: '#fef2f2', muted: '#fecaca', border: 'rgba(255,255,255,0.16)', highlight: 'rgba(255,255,255,0.18)', btnBg: 'rgba(245,228,228,0.88)', btnText: '#651414', btnSub: 'rgba(101,20,20,0.68)', barTrack: 'rgba(101,20,20,0.16)', barFill: '#dc2626' },
+      { id: 'pink',       name: '粉',   bgGrad: 'linear-gradient(135deg, #fdf2f8 0%, #fbcfe8 100%)', surface: 'rgba(255,255,255,0.68)', surface2: 'rgba(252,231,243,0.90)', text: '#831843', muted: '#9d174d', border: 'rgba(131,24,67,0.13)', highlight: 'rgba(255,255,255,0.75)', btnBg: 'rgba(131,24,67,0.88)', btnText: '#fdf2f8', btnSub: 'rgba(253,242,248,0.74)', barTrack: 'rgba(255,255,255,0.20)', barFill: '#f472b6' },
+      { id: 'blue',       name: '藍',   bgGrad: 'linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%)', surface: 'rgba(255,255,255,0.08)', surface2: 'rgba(255,255,255,0.13)', text: '#f1f5f9', muted: '#93c5fd', border: 'rgba(255,255,255,0.15)', highlight: 'rgba(255,255,255,0.16)', btnBg: 'rgba(226,232,240,0.88)', btnText: '#0f172a', btnSub: 'rgba(15,23,42,0.64)', barTrack: 'rgba(15,23,42,0.14)', barFill: '#3b82f6' },
+      { id: 'lightgreen', name: '淺綠', bgGrad: 'linear-gradient(135deg, #f0fdf4 0%, #bbf7d0 100%)', surface: 'rgba(255,255,255,0.70)', surface2: 'rgba(220,252,231,0.90)', text: '#14532d', muted: '#166534', border: 'rgba(20,83,45,0.13)', highlight: 'rgba(255,255,255,0.80)', btnBg: 'rgba(20,83,45,0.88)', btnText: '#f0fdf4', btnSub: 'rgba(240,253,244,0.72)', barTrack: 'rgba(255,255,255,0.20)', barFill: '#4ade80' },
+      { id: 'purple',     name: '紫',   bgGrad: 'linear-gradient(135deg, #2e1065 0%, #4c1d95 100%)', surface: 'rgba(255,255,255,0.09)', surface2: 'rgba(255,255,255,0.14)', text: '#f5f3ff', muted: '#ddd6fe', border: 'rgba(255,255,255,0.16)', highlight: 'rgba(255,255,255,0.17)', btnBg: 'rgba(235,230,245,0.88)', btnText: '#3b0764', btnSub: 'rgba(59,7,100,0.66)', barTrack: 'rgba(59,7,100,0.15)', barFill: '#a855f7' },
+      { id: 'yellow',     name: '黃',   bgGrad: 'linear-gradient(135deg, #fefce8 0%, #fef08a 100%)', surface: 'rgba(255,255,255,0.70)', surface2: 'rgba(254,249,195,0.90)', text: '#713f12', muted: '#854d0e', border: 'rgba(113,63,18,0.14)', highlight: 'rgba(255,255,255,0.80)', btnBg: 'rgba(113,63,18,0.88)', btnText: '#fefce8', btnSub: 'rgba(254,252,232,0.74)', barTrack: 'rgba(255,255,255,0.22)', barFill: '#facc15' },
+      { id: 'gray',       name: '灰',   bgGrad: 'linear-gradient(135deg, #1e293b 0%, #334155 100%)', surface: 'rgba(255,255,255,0.08)', surface2: 'rgba(255,255,255,0.13)', text: '#f8fafc', muted: '#cbd5e1', border: 'rgba(255,255,255,0.14)', highlight: 'rgba(255,255,255,0.14)', btnBg: 'rgba(226,232,240,0.88)', btnText: '#0f172a', btnSub: 'rgba(15,23,42,0.64)', barTrack: 'rgba(15,23,42,0.14)', barFill: '#38bdf8' },
+      { id: 'darkgreen',  name: '深綠', bgGrad: 'linear-gradient(135deg, #052e16 0%, #14532d 100%)', surface: 'rgba(255,255,255,0.08)', surface2: 'rgba(255,255,255,0.13)', text: '#f0fdf4', muted: '#bbf7d0', border: 'rgba(255,255,255,0.15)', highlight: 'rgba(255,255,255,0.16)', btnBg: 'rgba(224,238,228,0.88)', btnText: '#052e16', btnSub: 'rgba(5,46,22,0.66)', barTrack: 'rgba(5,46,22,0.15)', barFill: '#22c55e' }
     ];
 
     let state = {
@@ -705,19 +703,21 @@
       startedOnce: false,
       runners: [],
       rankLists: {},
-      logs: [] // { action, time, isUndo }
+      logs: [],        // { action, time, isUndo }
+      historyStack: [] // 存放可復原的計圈動作：runnerId 陣列（後進先出）
     };
 
     let timerInterval = null;
     let lastTickTs = 0;
     let wakeLock = null;
     let selectedThemeInModal = 'gray';
-    const recentTaps = {}; // runnerId -> timeout id
+    const recentTaps = {};
 
     const raceTitleInput = document.getElementById('raceTitle');
     const statusDot = document.getElementById('statusDot');
     const timerDisplay = document.getElementById('timerDisplay');
     const startPauseBtn = document.getElementById('startPauseBtn');
+    const undoLastBtn = document.getElementById('undoLastBtn');
     const settingsBtn = document.getElementById('settingsBtn');
     const resetBtn = document.getElementById('resetBtn');
     const rankingsArea = document.getElementById('rankingsArea');
@@ -748,6 +748,7 @@
         state.rankLists[rem] = [];
       }
       state.logs = [];
+      state.historyStack = [];
     }
 
     function formatTime(ms) {
@@ -768,6 +769,7 @@
       r.setProperty('--text', t.text);
       r.setProperty('--muted', t.muted);
       r.setProperty('--border', t.border);
+      r.setProperty('--inner-highlight', t.highlight);
       r.setProperty('--btn-bg', t.btnBg);
       r.setProperty('--btn-text', t.btnText);
       r.setProperty('--btn-sub', t.btnSub);
@@ -793,7 +795,12 @@
         }
         const parsed = JSON.parse(raw);
         if (parsed && Array.isArray(parsed.runners)) {
-          state = { ...state, ...parsed, running: false };
+          state = {
+            ...state,
+            ...parsed,
+            running: false,
+            historyStack: Array.isArray(parsed.historyStack) ? parsed.historyStack : []
+          };
           for (let rem = state.totalLaps - 1; rem >= 0; rem--) {
             if (!Array.isArray(state.rankLists[rem])) state.rankLists[rem] = [];
           }
@@ -869,6 +876,8 @@
       if (!runner || runner.completedLaps >= state.totalLaps) return;
 
       runner.completedLaps += 1;
+      state.historyStack.push(runnerId);
+
       const rem = state.totalLaps - runner.completedLaps;
       const timeStr = formatTime(state.elapsedMs);
 
@@ -890,10 +899,15 @@
       updateUI();
     }
 
-    function handleUndo(runnerId, event) {
-      event.stopPropagation();
+    function handleUndoLast() {
+      if (!state.historyStack || state.historyStack.length === 0) return;
+      const runnerId = state.historyStack.pop();
       const runner = state.runners.find(r => r.id === runnerId);
-      if (!runner || runner.completedLaps <= 0) return;
+      if (!runner || runner.completedLaps <= 0) {
+        saveState();
+        updateUI();
+        return;
+      }
 
       const prevRem = state.totalLaps - runner.completedLaps;
       const timeStr = formatTime(state.elapsedMs);
@@ -1025,7 +1039,6 @@
           btn.appendChild(timeEl);
         }
 
-        // 極細進度條
         const track = document.createElement('div');
         track.className = 'progress-track';
         const fill = document.createElement('div');
@@ -1035,16 +1048,6 @@
         btn.appendChild(track);
 
         slot.appendChild(btn);
-
-        if (runner.completedLaps > 0) {
-          const undoBtn = document.createElement('button');
-          undoBtn.className = 'undo-btn';
-          undoBtn.textContent = '-1';
-          undoBtn.title = `撤回 ${runner.id} 號上一圈`;
-          undoBtn.addEventListener('click', (e) => handleUndo(runner.id, e));
-          slot.appendChild(undoBtn);
-        }
-
         runnersGrid.appendChild(slot);
       });
     }
@@ -1053,6 +1056,8 @@
       raceTitleInput.value = state.title;
       timerDisplay.textContent = formatTime(state.elapsedMs);
       applyTheme(state.themeId);
+
+      undoLastBtn.disabled = !state.historyStack || state.historyStack.length === 0;
 
       if (state.running) {
         statusDot.className = 'status-dot running';
@@ -1107,6 +1112,8 @@
       if (state.running) pauseTimer();
       else startTimer();
     });
+
+    undoLastBtn.addEventListener('click', handleUndoLast);
 
     settingsBtn.addEventListener('click', openSettings);
 
