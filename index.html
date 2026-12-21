@@ -52,7 +52,6 @@
       gap: 12px;
     }
 
-    /* 玻璃擬態卡片共用：外框圓角 18px + 頂部微光邊線 */
     .glass {
       background: var(--surface);
       backdrop-filter: blur(18px);
@@ -79,7 +78,6 @@
       align-items: center;
     }
 
-    /* 原生無邊框大標題 */
     .race-title-input {
       width: 100%;
       font-size: 1.2rem;
@@ -101,7 +99,6 @@
       border-color: var(--border);
     }
 
-    /* 碼錶與狀態呼吸燈 */
     .timer-wrap {
       display: flex;
       align-items: center;
@@ -203,7 +200,7 @@
     .main {
       flex: 1;
       display: grid;
-      grid-template-columns: 34% 1fr;
+      grid-template-columns: 33% 1fr;
       gap: 12px;
       min-height: 0;
     }
@@ -252,7 +249,6 @@
       font-variant-numeric: tabular-nums;
     }
 
-    /* 捲動區域邊緣柔光淡出遮罩 */
     .scroll-area {
       flex: 1;
       overflow-y: auto;
@@ -262,7 +258,6 @@
       mask-image: linear-gradient(to bottom, transparent 0%, black 10px, black calc(100% - 14px), transparent 100%);
     }
 
-    /* 同心圓角：外框 18 - padding 10 ≈ 內框 10px */
     .rank-row {
       padding: 7px 10px;
       margin-bottom: 6px;
@@ -286,7 +281,6 @@
       margin-right: 6px;
     }
 
-    /* 動作紀錄：時間軸兩欄對齊 + 淡入動畫 */
     .log-item {
       display: flex;
       align-items: center;
@@ -325,9 +319,9 @@
       font-weight: 700;
     }
 
-    /* 右欄：選手按鈕區（留足右側安全邊距防裁切） */
+    /* 右欄：選手按鈕區（固定一橫排 5 個，尺寸更小巧） */
     .right-panel {
-      padding: 12px 18px 12px 14px;
+      padding: 12px 16px 12px 14px;
       display: flex;
       flex-direction: column;
       min-height: 0;
@@ -346,30 +340,29 @@
       flex-shrink: 0;
     }
 
-.runners-grid {
+    .runners-grid {
       flex: 1;
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-      gap: 12px;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
       overflow-y: auto;
       padding: 4px;
       align-content: start;
       min-height: 0;
     }
 
-    /* 選手按鈕外框：同心圓角 16px，內層按鈕 12px */
     .runner-slot {
       position: relative;
-      border-radius: 16px;
-      padding: 4px;
+      border-radius: 15px;
+      padding: 3px;
       overflow: hidden;
-      min-height: 128px;
+      min-height: 104px;
       display: flex;
       transition: box-shadow 0.35s ease;
     }
 
     .runner-slot.last-lap {
-      box-shadow: 0 0 18px rgba(245, 158, 11, 0.52);
+      box-shadow: 0 0 16px rgba(245, 158, 11, 0.52);
     }
 
     .runner-slot.last-lap::before {
@@ -394,7 +387,7 @@
     }
 
     .runner-slot.just-tapped {
-      box-shadow: 0 0 0 2px #38bdf8, 0 0 16px rgba(56, 189, 248, 0.42);
+      box-shadow: 0 0 0 2px #38bdf8, 0 0 14px rgba(56, 189, 248, 0.42);
     }
 
     .runner-btn {
@@ -411,8 +404,8 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 4px;
-      padding: 12px 8px 16px 8px;
+      gap: 3px;
+      padding: 10px 4px 14px 4px;
       cursor: pointer;
       overflow: hidden;
       touch-action: manipulation;
@@ -423,7 +416,6 @@
       border-color: transparent;
     }
 
-    /* 實體按壓手感：陰影收扁＋微縮＋微調亮度 */
     .runner-btn:active:not(:disabled) {
       transform: scale(0.96) translateY(1px);
       box-shadow: var(--btn-shadow-active);
@@ -443,9 +435,8 @@
       border-color: rgba(245, 158, 11, 0.5);
     }
 
-    /* 微排版：數字收緊字距，單位拉開字距 */
     .runner-num {
-      font-size: 2.6rem;
+      font-size: 2.15rem;
       font-weight: 900;
       line-height: 1;
       font-variant-numeric: tabular-nums;
@@ -453,12 +444,13 @@
     }
 
     .runner-status {
-      font-size: 0.92rem;
+      font-size: 0.86rem;
       font-weight: 600;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.03em;
       color: var(--btn-sub);
       text-align: center;
       font-variant-numeric: tabular-nums;
+      white-space: nowrap;
     }
 
     .runner-btn.finished .runner-status {
@@ -467,13 +459,12 @@
     }
 
     .runner-time {
-      font-size: 0.82rem;
+      font-size: 0.78rem;
       font-variant-numeric: tabular-nums;
       letter-spacing: -0.01em;
       color: rgba(254, 240, 138, 0.88);
     }
 
-    /* 按鈕底部極細進度條 */
     .progress-track {
       position: absolute;
       left: 0;
@@ -605,7 +596,6 @@
 </head>
 <body>
   <div class="app">
-    <!-- 頂部列 -->
     <header class="topbar glass">
       <div class="title-wrap">
         <input id="raceTitle" class="race-title-input" type="text" placeholder="輸入比賽名稱（例：800公尺決賽）" />
@@ -622,9 +612,7 @@
       </div>
     </header>
 
-    <!-- 主區塊：左顯示、右按鈕 -->
     <main class="main">
-      <!-- 左側顯示區 -->
       <section class="left-panel">
         <div class="card-box rankings-box glass">
           <div class="box-title">
@@ -643,7 +631,6 @@
         </div>
       </section>
 
-      <!-- 右側按鈕區 -->
       <section class="right-panel glass">
         <div class="grid-hint">
           <span id="runStateHint">尚未開跑：請先按「開始」解鎖選手按鈕</span>
@@ -654,7 +641,6 @@
     </main>
   </div>
 
-  <!-- 設定視窗 -->
   <div id="settingsModal" class="modal-backdrop">
     <div class="modal">
       <h2>比賽與外觀設定</h2>
@@ -678,9 +664,8 @@
   </div>
 
   <script>
-    const STORAGE_KEY = 'ipad_lap_counter_v4';
+    const STORAGE_KEY = 'ipad_lap_counter_v5';
 
-    // 低飽和度漸層 9 色主題（深色主題按鈕改為霧面柔和淺灰，降低純白刺眼反差）
     const THEMES = [
       { id: 'white',      name: '白',   bgGrad: 'linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%)', surface: 'rgba(255,255,255,0.74)', surface2: 'rgba(241,245,249,0.90)', text: '#0f172a', muted: '#64748b', border: 'rgba(15,23,42,0.10)', highlight: 'rgba(255,255,255,0.90)', btnBg: 'rgba(30,41,59,0.92)', btnText: '#f8fafc', btnSub: 'rgba(248,250,252,0.70)', barTrack: 'rgba(255,255,255,0.18)', barFill: '#38bdf8' },
       { id: 'red',        name: '紅',   bgGrad: 'linear-gradient(135deg, #7f1d1d 0%, #450a0a 100%)', surface: 'rgba(255,255,255,0.09)', surface2: 'rgba(255,255,255,0.14)', text: '#fef2f2', muted: '#fecaca', border: 'rgba(255,255,255,0.16)', highlight: 'rgba(255,255,255,0.18)', btnBg: 'rgba(245,228,228,0.88)', btnText: '#651414', btnSub: 'rgba(101,20,20,0.68)', barTrack: 'rgba(101,20,20,0.16)', barFill: '#dc2626' },
@@ -703,8 +688,8 @@
       startedOnce: false,
       runners: [],
       rankLists: {},
-      logs: [],        // { action, time, isUndo }
-      historyStack: [] // 存放可復原的計圈動作：runnerId 陣列（後進先出）
+      logs: [],
+      historyStack: []
     };
 
     let timerInterval = null;
@@ -1160,7 +1145,6 @@
     updateUI();
   </script>
 
-  <!-- 註冊 Service Worker 以支援 GitHub Pages 離線開啟 -->
   <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
