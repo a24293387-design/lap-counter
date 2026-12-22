@@ -1,4 +1,4 @@
-const CACHE_NAME = 'lap-counter-v5';
+const CACHE_NAME = 'lap-counter-v6';
 const ASSETS_TO_CACHE = [
   './',
   './index.html'
@@ -22,8 +22,19 @@ self.addEventListener('activate', (event) => {
   self.clients.claim();
 });
 
+// 改為 Network-First：有網路優先抓最新版並更新快取；斷網時自動讀取快取
 self.addEventListener('fetch', (event) => {
   event.respondWith(
-    caches.match(event.request).then((cachedResponse) => cachedResponse || fetch(event.request))
+    fetch(event.request)
+      .then((networkResponse) => {
+        if (networkResponse && networkResponse.status === 200) {
+          const responseClone = networkResponse.clone();
+          caches.open(CACHE_NAME).then((cache) => {
+            cache.put(event.request, responseClone);
+          });
+        }
+        return networkResponse;
+      })
+      .catch(() => caches.match(event.request))
   );
 });
